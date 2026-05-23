@@ -1,0 +1,109 @@
+.my-orders{
+    margin: 50px 0px;
+}
+.my-orders .container{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-top: 30px;
+}
+.my-orders-order{
+    display: grid;
+    grid-template-columns: 0.5fr 2fr 1fr 1fr 2fr 1fr;
+    align-items: center;
+    gap: 30px;
+    font-size: 14px;
+    padding: 10px 20px;
+    color: #454545;
+    border: 1px solid tomato;
+}
+.my-orders-order img{
+    width: 50px;
+}
+.my-orders-order p span{
+    color: tomato;
+}
+.my-orders-order p b{
+    font-weight: 500;
+    color: #454545;
+}
+.my-orders button{
+    border: none;
+    padding: 12px 0px;
+    border-radius: 4px;
+    background-color: #FFE1E1;
+    cursor: pointer;
+    color: #454545;
+}
+@media (max-width:900px) {
+    .my-orders-order{
+        grid-template-columns: 1fr 2fr 1fr;
+        row-gap: 5px;
+        font-size: 12px;
+    }
+    .my-orders-order button{
+        font-size: 10px;
+    }
+    
+}
+
+.order-tracking {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 30px;
+    padding-top: 20px;
+    position: relative;
+    grid-column: 1 / -1; 
+}
+
+.order-tracking .track-line {
+    position: absolute;
+    top: 30px; /* Adjust according to dot position */
+    left: 16.5%;
+    width: 67%;
+    height: 4px;
+    background-color: #ddd;
+    z-index: 1;
+    border-radius: 2px;
+}
+
+.order-tracking .progress-bar {
+    height: 100%;
+    background-color: tomato;
+    transition: width 0.4s ease;
+    border-radius: 2px;
+}
+
+.order-tracking .step {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.order-tracking .step .dot {
+    width: 24px;
+    height: 24px;
+    background-color: #ddd;
+    border-radius: 50%;
+    display: inline-block;
+    border: 4px solid white;
+    box-shadow: 0 0 0 2px #ddd;
+    transition: all 0.3s;
+}
+
+.order-tracking .step.active .dot {
+    background-color: tomato;
+    box-shadow: 0 0 0 2px tomato;
+}
+
+.order-tracking .step p {
+    font-size: 13px;
+    color: #454545;
+    margin: 0;
+    font-weight: 500;
+}

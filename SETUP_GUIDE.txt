@@ -1,0 +1,79 @@
+============================================================
+       FOOD DELIVERY PROJECT - FIRST TIME SETUP GUIDE
+============================================================
+
+Is project ko naye laptop pe run karne ke liye niche diye gaye steps follow karein:
+
+Prerequisites (Pehle ye install karein):
+---------------------------------------
+1. Node.js (Latest LTS version)
+2. MongoDB Community Server (Agar local run karna hai)
+3. Docker Desktop (Agar Docker se run karna hai)
+
+
+OPTION 1: LOCAL RUN (Node.js & MongoDB) - FAST WAY
+--------------------------------------------------
+Agar aap manually commands nahi chalana chahte, to ye scripts use karein:
+
+1. setup_local.bat: Isse ek bar chalaen (dependencies install aur data seed karne ke liye).
+2. run_local.bat: Isse har bar chalaen project start karne ke liye.
+
+Manual Steps (Agar scripts nahi chali):
+---------------------------------------
+STEP 1: DATABASE SETUP
+- MongoDB ko apne laptop pe start karein.
+- Default URI: mongodb://localhost:27017/foodapp
+
+STEP 2: BACKEND SETUP
+- Terminal me 'backend' folder me jayein: 
+  cd backend
+- Dependencies install karein:
+  npm install
+- '.env' file check karein (Default values pehle se set hain).
+- DATA SEED KAREIN (Ye database me initial data aur admin user banayega):
+  node seedData.js
+- Backend start karein:
+  npm run server
+- Backend port 4000 pe run hoga.
+
+STEP 3: ADMIN PANEL SETUP
+- Naye terminal me 'admin' folder me jayein:
+  cd admin
+- Dependencies install karein:
+  npm install
+- Admin start karein:
+  npm run dev
+- Admin port 5174 pe run hoga (http://localhost:5174).
+
+STEP 4: FRONTEND SETUP
+- Naye terminal me 'frontend' folder me jayein:
+  cd frontend
+- Dependencies install karein:
+  npm install
+- Frontend start karein:
+  npm run dev
+- Frontend port 5173 pe run hoga (http://localhost:5173).
+
+
+OPTION 2: DOCKER RUN (Sab kuch ek baar me)
+------------------------------------------
+- Project ke root folder me terminal kholein.
+- Ye command chalayein:
+  docker-compose up --build
+- Ye command automatically Mongo, Backend, Frontend aur Admin ko containers me setup kar degi.
+
+
+DATA SEEDING & ADMIN LOGIN
+--------------------------
+- Jab aap `node seedData.js` chalate hain, to:
+  1. Default Admin User banta hai:
+     Email: admin@quickbite.com
+     Password: admin123
+  2. Sample Food Items add hote hain.
+  3. Food images frontend se backend uploads folder me copy ho jati hain.
+
+Note: Agar images show nahi ho rahi hain, to ensure karein ki `backend/uploads` folder me files hain.
+
+============================================================
+Enjoy coding!
+============================================================
